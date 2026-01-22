@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DermaCore Supplies</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Georgia', serif;
+        background: #0d0d0d;
+        color: #e6e6e6;
+    }
+
+    header {
+        background: #000;
+        padding: 25px 60px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #333;
+    }
+
+    header h1 {
+        color: #d4af37;
+        font-size: 34px;
+        letter-spacing: 3px;
+        margin: 0;
+        font-weight: 600;
+    }
+
+    nav a {
+        margin-left: 30px;
+        text-decoration: none;
+        color: #e6e6e6;
+        font-size: 17px;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    nav a:hover {
+        color: #d4af37;
+    }
+
+    .hero {
+        background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+        url('https://images.unsplash.com/photo-1599058917212-d750089bc07c?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+        height: 520px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 20px;
+    }
+
+    .hero h2 {
+        font-size: 58px;
+        color: #fff;
+        margin-bottom: 10px;
+        letter-spacing: 2px;
+    }
+
+    .hero p {
+        font-size: 22px;
+        color: #d4af37;
+        margin-bottom: 25px;
+    }
+
+    .btn {
+        background: #d4af37;
+        padding: 14px 35px;
+        border-radius: 5px;
+        color: #000;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 18px;
+        transition: 0.3s;
+    }
+
+    .btn:hover {
+        background: #b8922c;
+    }
+
+    .section {
+        padding: 80px 60px;
+        text-align: center;
+    }
+
+    .section h2 {
+        color: #d4af37;
+        font-size: 38px;
+        margin-bottom: 50px;
+        letter-spacing: 1px;
+    }
+
+    .products {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 45px;
+    }
+
+    .product {
+        background: #1a1a1a;
+        padding: 25px;
+        border-radius: 14px;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.6);
+        transition: 0.3s;
+    }
+
+    .product:hover {
+        transform: translateY(-5px);
+    }
+
+    .product img {
+        width: 100%;
+        border-radius: 12px;
+    }
+
+    .product h3 {
+        color: #d4af37;
+        margin-top: 18px;
+        font-size: 22px;
+    }
+
+    .cart-btn {
+        background: #d4af37;
+        color: #000;
+        padding: 12px 22px;
+        border: none;
+        border-radius: 6px;
+        margin-top: 12px;
+        cursor: pointer;
+        font-weight: bold;
+        font-size: 16px;
+        transition: 0.3s;
+    }
+
+    .cart-btn:hover {
+        background: #b8922c;
+    }
+
+    #cart {
+        background: #000;
+        padding: 25px;
+        position: fixed;
+        right: 20px;
+        top: 20px;
+        width: 280px;
+        border-radius: 12px;
+        border: 1px solid #444;
+        display: none;
+        z-index: 999;
+    }
+
+    footer {
+        background: #000;
+        color: #aaa;
+        padding: 40px;
+        text-align: center;
+        margin-top: 60px;
+        font-size: 15px;
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>DermaCore Supplies</h1>
+    <nav>
+        <a href="#products">Products</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="#" onclick="toggleCart()">🛒 Cart</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div>
+        <h2>Luxury Aesthetic Essentials</h2>
+        <p>Premium Botox • IV Drips • Facial Creams</p>
+        <a class="btn" href="#products">Shop Now</a>
+    </div>
+</section>
+
+<section id="products" class="section">
+    <h2>Our Premium Collection</h2>
+
+    <div class="products">
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80">
+            <h3>Botox Vial 100U</h3>
+            <p>Medical-grade botulinum toxin for professional use.</p>
+            <strong>£129.99</strong><br>
+            <button class="cart-btn" onclick="addToCart('Botox Vial 100U', 129.99)">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80">
+            <h3>IV Drip – Hydration Boost</h3>
+            <p>Premium IV infusion formula for wellness clinics.</p>
+            <strong>£89.99</strong><br>
+            <button class="cart-btn" onclick="addToCart('IV Drip – Hydration Boost', 89.99)">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?auto=format&fit=crop&w=800&q=80">
+            <h3>Luxury Facial Cream</h3>
+            <p>High-end rejuvenating cream for elite skincare.</p>
+            <strong>£49.99</strong><br>
+            <button class="cart-btn" onclick="addToCart('Luxury Facial Cream', 49.99)">Add to Cart</button>
+        </div>
+
+    </div>
+</section>
+
+<section id="about" class="section">
+    <h2>About DermaCore Supplies</h2>
+    <p>DermaCore Supplies delivers premium, medical-grade aesthetic products to clinics and professionals across the UK.  
+       Our brand stands for luxury, safety, and uncompromising quality.</p>
+</section>
+
+<section id="contact" class="section">
+    <h2>Contact Us</h2>
+    <p>Email: info@dermacoresupplies.co.uk</p>
+    <p>Phone: +44 1234 567890</p>
+</section>
+
+<div id="cart">
+    <h3 style="color:#d4af37;">Your Cart</h3>
+    <ul id="cart-items"></ul>
+    <p><strong>Total: £<span id="cart-total">0.00</span></strong></p>
+</div>
+
+<footer>
+    © 2026 DermaCore Supplies — Luxury Aesthetic Products
+</footer>
+
+<script>
+    let cart = [];
+    function addToCart(name, price) {
+        cart.push({name, price});
+        updateCart();
+        alert(name + " added to cart");
+    }
+
+    function updateCart() {
+        let list = document.getElementById("cart-items");
+        let total = 0;
+        list.innerHTML = "";
+        cart.forEach(item => {
+            let li = document.createElement("li");
+            li.textContent = item.name + " - £" + item.price.toFixed(2);
+            list.appendChild(li);
+            total += item.price;
+        });
+        document.getElementById("cart-total").textContent = total.toFixed(2);
+    }
+
+    function toggleCart() {
+        let cartBox = document.getElementById("cart");
+        cartBox.style.display = cartBox.style.display === "block" ? "none" : "block";
+    }
+</script>
+
+</body>
+</html>
